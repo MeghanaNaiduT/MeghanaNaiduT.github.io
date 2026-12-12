@@ -28,7 +28,7 @@
     align-items: center;
     gap: 12px;
     margin-bottom: 22px;
-    font-size: 20px;
+    font-size: 18px;
     color: var(--text-body);
 }
 
@@ -38,7 +38,7 @@
     display: grid;
     place-items: center;
     border-radius: 50%;
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 800;
     background: var(--text-strong);
     color: var(--bg);
@@ -84,7 +84,7 @@
     gap: 8px;
     padding: 9px 16px;
     border-radius: 999px;
-    font-size: 16.5px;
+    font-size: 15px;
     font-weight: 500;
     text-decoration: none;
     color: var(--text-strong);
@@ -152,13 +152,13 @@
     align-items: center;
     justify-content: center;
     gap: 9px;
-    min-height: 50px;
-    padding: 0 24px;
+    min-height: 46px;
+    padding: 0 21px;
     border: 1.5px solid transparent;
     border-radius: 8px;
     color: #ffffff;
     background: linear-gradient(135deg, var(--btn-orange-a), var(--btn-orange-b));
-    font-size: var(--fs-btn);
+    font-size: 14px;
     font-weight: 700;
     text-decoration: none;
     box-shadow: 0 8px 22px rgba(249, 115, 22, 0.28);
@@ -261,12 +261,12 @@
 
 .glass-card strong {
     display: block;
-    font-size: 17.5px;
+    font-size: 16px;
 }
 
 .glass-card small {
     display: block;
-    font-size: 14px;
+    font-size: 12.5px;
     color: var(--text-muted);
 }
 
@@ -338,7 +338,7 @@
 
 .modal-body h3 {
     margin-bottom: 8px;
-    font-size: 26px;
+    font-size: 24px;
     color: var(--text-strong);
 }
 
@@ -438,11 +438,11 @@
     }
 
     .mobile-about-cards .glass-card strong {
-        font-size: 15.5px;
+        font-size: 14px;
     }
 
     .mobile-about-cards .glass-card small {
-        font-size: 13px;
+        font-size: 11px;
     }
 
     /* Keep the photograph centered */

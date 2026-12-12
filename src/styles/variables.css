@@ -85,13 +85,12 @@
 
     /* ---- type scale: one size per role, used by every section ---- */
     --fs-title:clamp(2.5rem, 6vw, 5rem);   /* section headings */
-    --fs-subtitle:25px;
-    --fs-lead:19px;                        /* intro paragraphs */
-    --fs-body:16.5px;                        /* card copy */
-    --fs-small:14.5px;                       /* meta text, secondary labels */
-    --fs-label:13px;                       /* uppercase captions, counts */
-    --fs-card-title:20px;
-    --fs-btn:16px;                         /* every button */
+    --fs-subtitle:22px;
+    --fs-lead:17px;                        /* intro paragraphs */
+    --fs-body:15px;                        /* card copy */
+    --fs-small:13px;                       /* meta text, secondary labels */
+    --fs-label:12px;                       /* uppercase captions, counts */
+    --fs-card-title:18px;
 
     /* quote section */
     --q-muted:#64748b;
