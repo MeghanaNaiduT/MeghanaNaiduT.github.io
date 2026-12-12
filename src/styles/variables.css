@@ -1,0 +1,164 @@
+:root{
+
+    color-scheme:light;
+
+    /* ---- responsive system ----------------------------------------------
+       Built and checked at 8 widths: 360, 414, 600, 768, 1024, 1280, 1536, 1920.
+       Breakpoints used across the site:
+         >= 1900   extra large  (page width 1560px)
+         >= 1600   large        (page width 1380px)
+         <= 1240   tighter navbar links
+         <= 980    hamburger menu
+         <= 900    tablet and phone: sections stack in one column
+         <= 768    fewer particles
+         <= 560    phone: single-column tiles
+       ------------------------------------------------------------------- */
+    --page-max:1180px;
+
+    --background:#ffffff;
+
+    --text:#053229;
+
+    --primary:#72B0AB;
+
+    --secondary:#BCDDDC;
+
+    --cream:#FFEEDD;
+
+    --accent:#FE9179;
+
+    --bubblegum:#FDC1B4;
+
+    --sage:#CFB97E;
+
+    --pistachio:#B89D47;
+
+    --spruce:#355F58;
+
+    --gold: #E39A2D;
+
+    /* ---- theme tokens (light) ---- */
+    --bg:#fcfdff;
+    --surface-solid:#ffffff;
+    --text-strong:#0d0d0d;
+    --text-body:#374151;
+    --text-muted:#64748b;
+    --name-accent:#709E99;
+    /* --name-gradient:linear-gradient(90deg,#0FA89A 0%,#7CBF86 50%,#E39A2D 100%); */
+    --name-gradient: linear-gradient(
+    90deg,
+    oklch(65% 0.12 185) 0%,
+    oklch(76% 0.10 145) 25%,
+    oklch(73% 0.16 70) 55%,
+    oklch(73% 0.16 70) 100%
+);
+    --btn-orange-a:#F97316;
+    --btn-orange-b:#FB923C;
+    --border:rgba(15,23,42,.10);
+    --nav-bg:rgba(255,255,255,.72);
+    --nav-link:#355F58;
+    --nav-active-bg:rgba(114,176,171,.18);
+    --chip-bg:rgba(255,255,255,.70);
+    --glass:rgba(255,255,255,.55);
+    --glass-border:rgba(255,255,255,.80);
+    --shadow:0 12px 34px rgba(53,95,88,.14);
+    --btn-border:#d1d5db;
+    --photo-bg:linear-gradient(160deg,#FE9179 0%,#FDC1B4 65%,#FFEEDD 100%);
+
+    /* ---- palette tokens (taken from the particle field's own colours) ---- */
+    --teal:#0FA89A;
+    --coral:#FE7B5C;
+    --mint:#5DAA6E;
+    --orange:#F97316;
+    --tag-ink:#053229;          /* dark text that stays readable on every solid tag colour */
+
+    /* Multi-stop brand gradient. The stops sit close together in hue and lightness, so the
+       middle of the ramp stays clean instead of turning grey/olive (teal -> coral directly
+       would pass through mud). */
+    --grad-brand:linear-gradient(
+        135deg,
+        oklch(65% 0.12 185) 0%,
+        oklch(76% 0.10 145) 32%,
+        oklch(73% 0.16 70) 66%,
+        oklch(72% 0.17 35) 100%
+    );
+
+    /* ---- type scale: one size per role, used by every section ---- */
+    --fs-title:clamp(2.5rem, 6vw, 5rem);   /* section headings */
+    --fs-subtitle:25px;
+    --fs-lead:19px;                        /* intro paragraphs */
+    --fs-body:16.5px;                        /* card copy */
+    --fs-small:14.5px;                       /* meta text, secondary labels */
+    --fs-label:13px;                       /* uppercase captions, counts */
+    --fs-card-title:20px;
+    --fs-btn:16px;                         /* every button */
+
+    /* quote section */
+    --q-muted:#64748b;
+    --q-strong:#0f172a;
+    --q-light:#94a3b8;
+    --q-rule:203,213,225;
+    --pill-top:rgba(221,224,227,.95);
+    --pill-bot:rgba(207,212,219,.80);
+    --pill-edge:rgba(255,255,255,.90);
+
+}
+
+/* ---- dark theme: toggled with <html data-theme="dark"> ---- */
+:root[data-theme="dark"]{
+
+    color-scheme:dark;
+
+    --gold:#F0B14A;
+    --teal:#63D6C8;
+    --coral:#FF9E86;
+    --mint:#7fd493;
+    --orange:#FFA040;
+
+    --background:#0b1220;
+    --text:#e8eef6;
+    --primary:#7ad7cc;
+
+    --bg:#0b1220;
+    --surface-solid:#111a2b;
+    --text-strong:#f4f7fb;
+    --text-body:#b6c2d4;
+    --text-muted:#8696ad;
+    --name-accent:#6fd3c6;
+        --name-gradient: linear-gradient(
+    90deg,
+    oklch(65% 0.12 185) 0%,
+    oklch(76% 0.10 145) 25%,
+    oklch(73% 0.16 70) 55%,
+    oklch(73% 0.16 70) 100%
+);
+    --btn-orange-a:#FF7A1A;
+    --btn-orange-b:#FFA040;
+    --border:rgba(255,255,255,.10);
+    --nav-bg:rgba(14,22,38,.72);
+    --nav-link:#b6c2d4;
+    --nav-active-bg:rgba(99,214,200,.14);
+    --chip-bg:rgba(255,255,255,.05);
+    --glass:rgba(20,30,48,.60);
+    --glass-border:rgba(255,255,255,.12);
+    --shadow:0 14px 40px rgba(0,0,0,.45);
+    --btn-border:rgba(255,255,255,.18);
+    --photo-bg:linear-gradient(160deg,#e0735a 0%,#FE9179 55%,#E39A2D 100%);
+
+    --q-muted:#94a3b8;
+    --q-strong:#f1f5f9;
+    --q-light:#64748b;
+    --q-rule:71,85,105;
+    --pill-top:rgba(51,65,85,.90);
+    --pill-bot:rgba(30,41,59,.85);
+    --pill-edge:rgba(255,255,255,.08);
+
+}
+
+@media (min-width: 1600px) {
+    :root { --page-max: 1380px; }
+}
+
+@media (min-width: 1900px) {
+    :root { --page-max: 1560px; }
+}

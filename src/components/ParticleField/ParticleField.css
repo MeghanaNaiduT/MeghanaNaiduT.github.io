@@ -1,0 +1,16 @@
+/* Sits behind all page content and never captures clicks, drags or carousel swipes. */
+.particle-field {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    display: block;
+}
+
+/* Lift the page above the canvas (a negative z-index can vanish behind the body background). */
+#root {
+    position: relative;
+    z-index: 1;
+}

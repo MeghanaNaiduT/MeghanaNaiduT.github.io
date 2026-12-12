@@ -1,0 +1,188 @@
+.hero {
+     min-height:100svh;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    overflow: hidden;
+    position: relative;
+}
+
+.hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 24px 40px 40px;
+    z-index: 5;
+}
+
+.intro {
+    font-size: 20px;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+/* Two-tone main heading */
+.hero-left h1.name {
+    font-size: clamp(2.5rem, 4.6vw, 5.6rem);
+    line-height: 1.1;
+    margin-bottom: 15px;
+    font-weight: 800;
+}
+
+.purple-text {
+    /* teal -> mint -> gold, same finish as the reference (see --name-gradient) */
+    background: var(--name-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.black-text {
+    color: var(--text-strong);
+}
+
+/* Dynamic typewriter subtitle */
+.typewriter-title {
+    font-size: clamp(1.35rem, 2.1vw, 2.2rem);
+    color: var(--text-body);
+    margin-bottom: 30px;
+    font-weight: 500;
+    min-height: 40px; /* Prevents vertical layout jump during deletion */
+    display: flex;
+    align-items: center;
+}
+
+.cursor {
+    display: inline-block;
+    margin-left: 2px;
+    color: var(--primary);
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Button layout matching the video */
+.button-group {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+
+
+.hero-right {
+    position: relative;
+    min-height: 520px;
+}
+
+/* ---- intro text, chips, button icons ---- */
+.hero-intro {
+    max-width: 46ch;
+    margin-bottom: 22px;
+    font-size: var(--fs-lead);
+    line-height: 1.65;
+    color: var(--text-body);
+}
+
+.chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+    list-style: none;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: var(--fs-small);
+    font-weight: 500;
+    color: var(--text-body);
+    background: var(--chip-bg);
+    border: 1px solid var(--border);
+}
+
+.chip::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--primary);
+}
+
+.chip--coral::before {
+    background: var(--accent);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* one orchestrated entrance, timed to land as the globe forms */
+@keyframes heroIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.hero-left > * {
+    opacity: 0;
+    animation: heroIn 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    animation-delay: calc(var(--i, 0) * 90ms + 250ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-left > * {
+        opacity: 1;
+        animation: none;
+    }
+}
+
+/* stack on tablets and phones */
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .hero-left {
+        padding: 110px 20px 60px;
+    }
+
+    .button-group .about-resume {
+        flex: 1 1 auto;
+    }
+
+    .hero-left h1.name {
+        font-size: clamp(2.1rem, 9.5vw, 3.5rem);
+    }
+
+    .typewriter-title {
+        font-size: clamp(1.1rem, 4.6vw, 1.5rem);
+    }
+
+    /* Completely hide the desktop animation */
+    .hero-right {
+        display: none !important;
+    }
+}
+
+.btn {
+    white-space: nowrap;
+}
+
+.button-group {
+    flex-wrap: wrap;
+}
+
+/* when the skill chips are switched off, give the buttons the room the chips had */
+.hero-left--no-tags .hero-intro {
+    margin-bottom: 32px;
+}

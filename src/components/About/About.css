@@ -1,0 +1,460 @@
+
+/* ==========================================================
+   ABOUT SECTION
+========================================================== */
+
+.about {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 110px clamp(24px, 5vw, 72px) 90px;
+}
+
+.about-inner {
+    width: 100%;
+    max-width: calc(var(--page-max) - 60px);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    gap: 56px;
+    align-items: center;
+}
+
+/* ---------- Text column ---------- */
+
+.about-id {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+    font-size: 20px;
+    color: var(--text-body);
+}
+
+.about-badge {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 17px;
+    font-weight: 800;
+    background: var(--text-strong);
+    color: var(--bg);
+}
+
+.about-title {
+    margin-bottom: 14px;
+    font-size: clamp(38px, 4.6vw, 60px);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-strong);
+}
+
+.about-sub {
+    margin-bottom: 22px;
+    font-size: var(--fs-subtitle);
+    color: var(--text-body);
+}
+
+.about-text {
+    max-width: 65ch;
+    margin-bottom: 26px;
+    font-size: var(--fs-lead);
+    line-height: 1.7;
+    color: var(--text-body);
+}
+
+/* ---------- Social links ---------- */
+
+.about-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.about-link {
+    --link-accent: var(--primary);
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 16.5px;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--text-strong);
+    background: var(--chip-bg);
+    border: 1px solid var(--border);
+    transition: transform 0.2s ease, border-color 0.3s ease,
+                color 0.3s ease, background 0.3s ease;
+}
+
+.about-link:nth-child(1) {
+    --link-accent: var(--teal);
+}
+
+.about-link:nth-child(2) {
+    --link-accent: var(--gold);
+}
+
+.about-link:nth-child(3) {
+    --link-accent: var(--coral);
+}
+
+.about-link:hover,
+.about-link:focus-visible {
+    transform: translateY(-2px);
+    color: var(--text-strong);
+    border-color: var(--link-accent);
+    background: color-mix(in srgb, var(--link-accent) 14%, var(--chip-bg));
+}
+
+/* Social icons use their respective accent colours */
+.about-link:nth-child(1) svg {
+    color: var(--teal);
+}
+
+.about-link:nth-child(2) svg {
+    color: var(--gold);
+}
+
+.about-link:nth-child(3) svg {
+    color: var(--coral);
+}
+
+/* ---------- Divider ---------- */
+
+.about-rule {
+    max-width: 360px;
+    height: 1px;
+    margin-bottom: 26px;
+    background: var(--border);
+}
+
+/* ---------- Primary button ----------
+   The resume button is the site's one button style. Every call-to-action button
+   shares this rule, so changing it here changes all of them. */
+
+.about-resume,
+.ct-btn,
+.pj-link,
+.pj-more-btn {
+    cursor: pointer;
+    font-family: inherit;
+    line-height: 1.2;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 50px;
+    padding: 0 24px;
+    border: 1.5px solid transparent;
+    border-radius: 8px;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--btn-orange-a), var(--btn-orange-b));
+    font-size: var(--fs-btn);
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 8px 22px rgba(249, 115, 22, 0.28);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.about-resume:hover,
+.ct-btn:hover,
+.pj-link:hover,
+.pj-more-btn:hover {
+    background: linear-gradient(135deg, var(--btn-orange-b), var(--btn-orange-a));
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(249, 115, 22, 0.38);
+}
+
+/* ---------- Shared focus ---------- */
+
+.about-resume:focus-visible,
+.ct-btn:focus-visible,
+.pj-link:focus-visible,
+.pj-more-btn:focus-visible,
+.glass-card:focus-visible,
+.modal-close:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* ---------- Photo and floating cards ---------- */
+
+.about-visual {
+    position: relative;
+    width: min(380px, 100%);
+    justify-self: center;
+}
+
+.about-photo {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 28px;
+    background: var(--photo-bg);
+    box-shadow: var(--shadow);
+}
+
+.about-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* .about-photo {
+    aspect-ratio: 1 / 1;     
+    overflow: hidden;
+    border-radius: 50%;       
+    background: var(--photo-bg);
+    box-shadow: var(--shadow);
+}
+
+.about-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;   
+} */
+
+.glass-card {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 20px;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    color: var(--text-strong);
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-3px);
+}
+
+.glass-card__icon {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    color: var(--text-strong);
+    background: var(--nav-active-bg);
+}
+
+.glass-card strong {
+    display: block;
+    font-size: 17.5px;
+}
+
+.glass-card small {
+    display: block;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.card-cert {
+    top: 8%;
+    right: -52px;
+}
+
+.card-lang {
+    top: 46%;
+    left: -64px;
+}
+
+.card-edu {
+    bottom: 6%;
+    right: -56px;
+}
+
+/* ---------- Modal ---------- */
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(8, 14, 26, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.modal {
+    position: relative;
+    width: min(860px, 100%);
+    max-height: 90vh;
+    overflow: auto;
+    border-radius: 20px;
+    color: var(--text-body);
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+    animation: modalIn 0.2s ease;
+}
+
+.modal-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    max-height: 52vh;
+    object-fit: cover;
+}
+
+.modal-body {
+    padding: 24px 28px 28px;
+}
+
+.modal-body h3 {
+    margin-bottom: 8px;
+    font-size: 26px;
+    color: var(--text-strong);
+}
+
+.modal-body p {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.modal-body ul {
+    padding-left: 20px;
+    line-height: 1.8;
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--glass-border);
+    color: var(--text-strong);
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    cursor: pointer;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .modal,
+    .about-link,
+    .about-resume,
+    .ct-btn,
+    .pj-link,
+    .pj-more-btn,
+    .glass-card {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* between 901px and 1100px the photo column is narrow, so pull the cards in a little */
+@media (min-width: 901px) and (max-width: 1100px) {
+    .card-cert { right: -28px; }
+    .card-lang { left: -32px; }
+    .card-edu  { right: -30px; }
+}
+
+/* ---------- Mobile cards: hidden by default ---------- */
+
+.mobile-about-cards {
+    display: none;
+}
+
+/* ---------- Tablet and mobile ---------- */
+
+@media (max-width: 900px) {
+
+    .about {
+        padding: 96px 20px 64px;
+    }
+
+    .about-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    /* Hide floating cards around the photograph */
+    .about-visual > .glass-card {
+        display: none;
+    }
+
+    /* Show cards below social links and above resume */
+    .mobile-about-cards {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    .mobile-about-cards .glass-card {
+        position: static;
+        flex: 1 1 calc(50% - 12px);
+        min-width: 140px;
+        justify-content: flex-start;
+        padding: 12px;
+        border-radius: 16px;
+    }
+
+    .mobile-about-cards .glass-card__icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .mobile-about-cards .glass-card strong {
+        font-size: 15.5px;
+    }
+
+    .mobile-about-cards .glass-card small {
+        font-size: 13px;
+    }
+
+    /* Keep the photograph centered */
+    .about-visual {
+        width: min(380px, 100%);
+        justify-self: center;
+    }
+
+    .about-resume {
+        display: flex;
+        width: fit-content;
+        margin-left: auto;
+        margin-right: 0;
+    }
+}

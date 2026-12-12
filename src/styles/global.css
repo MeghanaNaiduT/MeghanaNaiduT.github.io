@@ -1,0 +1,175 @@
+/* ==========================================================
+   GLOBAL CANVAS & THEME VARIABLES
+========================================================= */
+
+:root {
+  /* Core Color Palette derived from image_0.png */
+  --bg-color-main: var(--bg);        /* off-white base (dark value comes from variables.css) */
+  --text-main: var(--text-body);     /* body text */
+  --light-grey: var(--border);       /* borders and depth */
+  
+  /* Gloss and Depth Effects */
+  --gloss-sheen: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.6) 0%,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0.4) 100%
+  );
+  
+  --shadow-premium: 
+    0 10px 15px -3px rgba(226, 232, 240, 0.3), /* Light grey drop shadow */
+    0 4px 6px -2px rgba(226, 232, 240, 0.2),  /* Light grey second layer */
+    inset 0 1px 0 rgba(255, 255, 255, 1);    /* High-end glossy inner edge */
+
+  /* Smooth Transitions */
+  --transition-default: all 0.3s ease;
+}
+
+/* Base resets for a clean canvas */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==========================================================
+   BODY: The repeating texture with glossy overlay
+========================================================== */
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--text-main);
+  font-family: Inter, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  
+  /* 1. Set the light off-white background color */
+  background-color: var(--bg-color-main);
+  
+  /* 2. Apply and repeat the wavy texture image_0.png */
+  background-image: url("image_0.png");
+  background-repeat: repeat; /* This ensures it fills the page */
+  background-size: 800px; /* Adjust this to control how large the waves are */
+  background-attachment: fixed; /* Keeps the texture from scrolling for a premium feel */
+}
+
+/* 3. Global Glossy Sheen Overlay */
+body::before {
+  content: "";
+  position: fixed; /* Covers the entire screen */
+  inset: 0;
+  pointer-events: none; /* Allows user to click on elements */
+  z-index: 1000; /* Stays on top */
+  
+  background: var(--gloss-sheen);
+  
+  /* Semi-transparent to let the content and background show through */
+  opacity: 0.2; 
+}
+
+/* ==========================================================
+   ELEMENTS: Depth and Premium Structure
+   Use these styles on your containers and buttons
+========================================================== */
+
+/* Utility class for containers, cards, and sections */
+.premium-glass-card {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 255, 255, 0.6) 100%
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  
+  /* Depth with light grey borders and subtle shadow */
+  border: 1px solid rgba(255, 255, 255, 1); /* Bright inner edge */
+  outline: 1px solid var(--light-grey);    /* Light grey outer edge */
+  border-radius: 12px;
+  box-shadow: var(--shadow-premium);
+  
+  transition: var(--transition-default);
+}
+
+.premium-glass-card:hover {
+  outline-color: var(--text-muted); /* slightly stronger edge on hover */
+  transform: translateY(-2px);
+  box-shadow: 
+    0 15px 25px -3px var(--border),
+    inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+/* Premium Button (e.g., call-to-action) */
+.btn-premium {
+  display: inline-flex;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-default);
+  
+  /* Inverted light-grey feel */
+  background: linear-gradient(
+    180deg,
+    var(--bg-color-main) 0%,
+    var(--light-grey) 100%
+  );
+  color: var(--text-main);
+  border: 1px solid var(--light-grey);
+  box-shadow: var(--shadow-premium);
+}
+
+.btn-premium:hover {
+  background: linear-gradient(
+    180deg,
+    var(--light-grey) 0%,
+    var(--glass-border) 100%
+  );
+  border-color: var(--text-muted);
+}
+
+/* ==========================================
+   GLOBAL HEADING SYSTEM
+   Exact typography from Skills.css
+========================================== */
+
+.portfolio-heading {
+    font-size: var(--fs-title);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--text-strong);
+}
+
+.portfolio-heading-rule {
+    display: block;
+    width: 84px;
+    height: 5px;
+    margin: 18px 0 22px;
+    border-radius: 999px;
+    background: var(--name-gradient);
+}
+
+/* ==========================================================
+   NAVBAR OFFSET, SMOOTH SCROLL, DARK THEME
+========================================================== */
+
+html {
+  scroll-padding-top: 96px; /* keeps section titles clear of the fixed navbar */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+:root[data-theme="dark"] body {
+  background-image: none; /* the light wave texture would clash with the dark theme */
+}
+
+:root[data-theme="dark"] body::before {
+  opacity: 0.04; /* gloss overlay is barely needed on dark */
+}
+

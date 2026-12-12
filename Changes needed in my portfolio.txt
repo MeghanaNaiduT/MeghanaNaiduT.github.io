@@ -1,0 +1,20 @@
+act as a senior ui/ux engineer to make only these changes for a smoother website
+dont change font 
+dont change any part of particle animations, carousels, even for colour changes or even if they dont match variables.css file. they are a no touch zone
+change font sizes if needed to have uniformity across all pages and texts
+i want all button on the page to have the same css as the about-resume button in about.css
+check for any discrepencies between dark mode and light mode and correct it
+make it compatible for all screen sizes
+dont change any carousels, particle animations or scrolls
+in projects card, make the skills tags more vibrant instead of that faded out feel. reduce transparency. and remove the white colour for the tags. let all tags have some colour from within the palette 
+remove the purples and blues from my project. all colours should be from the colour palette and colours defined in variables.css only
+in achievemtns cards, when the tags exceed its limit, the ui is glitching. correct it
+in contact page, the whatapp green seems to be clashing with the other greens defined in the web site, handle it
+handle colour transitions so that the center part does not look muddy
+if you have confusion with the colour palette of website, refer to the particles animation.
+
+
+i need a smooth website as a end product
+
+
+

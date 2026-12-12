@@ -1,0 +1,229 @@
+/* ==========================================================
+   QUOTE SECTION
+   One clear hierarchy: a quiet lead-in, a huge two-colour
+   centre line, and an orange "Magic" highlight.
+========================================================== */
+
+.quote-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  /* soft fade at top and bottom, no hard edges */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+}
+
+.quote-grid-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.3;
+  background-size: 24px 24px;
+  background-image: radial-gradient(color-mix(in srgb, var(--primary) 55%, transparent) 1px, transparent 1px);
+}
+
+.quote-container {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  max-width: min(1080px, calc(var(--page-max) - 100px));
+  padding: 4.5rem 5rem;
+  text-align: center;
+  font-family: Inter, "SF Pro Display", -apple-system, sans-serif;
+}
+
+/* ---------- big quote marks, opening top-left and closing bottom-right ---------- */
+.quote-mark {
+  position: absolute;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(4.5rem, 9vw, 7.5rem);
+  font-weight: 700;
+  opacity: 0.55;
+  line-height: 0.8;
+  user-select: none;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.quote-mark--open {
+  top: 1rem;
+  left: 0.5rem;
+  background-image: linear-gradient(135deg, var(--teal), var(--mint));
+}
+
+.quote-mark--close {
+  right: 0.5rem;
+  bottom: 0.2rem;
+  background-image: linear-gradient(135deg, var(--gold), var(--orange));
+}
+
+/* ---------- the three lines ---------- */
+.quote-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0;
+}
+
+.quote-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* line 1: quiet lead-in */
+/* line 1: Development: Turning */
+
+
+/* line 2: the hero line */
+.quote-main {
+  gap: clamp(0.6rem, 1.4vw, 1.2rem);
+  width: 100%;
+  font-size: clamp(1.7rem, 7.4vw, 4.8rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.word-coffee,
+.word-code {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  padding: 0 0.04em 0.08em;
+}
+
+.word-coffee {
+  background-image: linear-gradient(120deg, var(--gold), var(--orange));
+}
+
+.word-code {
+  background-image: linear-gradient(120deg, var(--teal), var(--mint));
+}
+
+.quote-lead,
+.word-into,
+.word-then {
+  font-size: clamp(1.2rem, 4.5vw, 2.96rem);
+  font-weight: 300;
+  font-style: normal;
+  letter-spacing: -0.03em;
+  color: var(--text-muted);
+  line-height: 1.1;
+}
+
+.line-divider {
+  flex: none;
+  width: clamp(28px, 5vw, 70px);
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+}
+
+/* line 3: then [Magic] . */
+.quote-end {
+  gap: clamp(0.6rem, 1.4vw, 1.1rem);
+  margin-top: 0.3rem;
+  font-size: clamp(1.5rem, 5.6vw, 3.7rem);
+  line-height: 1;
+}
+
+
+.magic-pill {
+  display: inline-block;
+  padding: 0.1em 0.45em 0.14em;
+  border-radius: 0.28em;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #D9620B;
+  background: color-mix(in srgb, var(--orange) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--orange) 32%, transparent);
+}
+
+:root[data-theme="dark"] .magic-pill {
+  color: var(--orange);
+  background: color-mix(in srgb, var(--orange) 14%, transparent);
+  border-color: color-mix(in srgb, var(--orange) 34%, transparent);
+}
+
+.period {
+  margin-left: -0.3em;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* ---------- smaller screens ---------- */
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 768px) {
+  .quote-section {
+    min-height: auto;
+    height: auto;
+    padding: 0 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .quote-container {
+    padding: 2rem 2rem;
+  }
+
+  .quote-mark {
+    font-size: 3.5rem;
+  }
+
+  .quote-mark--open {
+    left: 0;
+    top: 0;
+  }
+
+  .quote-mark--close {
+    right: 0;
+    bottom: 0;
+  }
+
+  .quote-text {
+    gap: 0.55rem;
+  }
+
+  .line-divider {
+    width: 22px;
+  }
+}
+
+@media (max-width: 560px) {
+  .quote-section {
+    padding: 0 0;
+  }
+
+  .quote-container {
+    padding: 1.5rem 1.5rem;
+  }
+
+  .quote-text {
+    gap: 0.4rem;
+  }
+
+  .quote-main {
+    gap: 0.35rem;
+  }
+
+  .quote-end {
+    margin-top: 0.1rem;
+  }
+
+  .line-divider {
+    display: none;
+  }
+}

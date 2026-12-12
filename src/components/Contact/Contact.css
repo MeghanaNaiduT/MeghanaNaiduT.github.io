@@ -1,0 +1,356 @@
+.contact {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow-x: clip;
+    padding: 110px 24px 90px;
+}
+
+.ct-inner {
+    width: 100%;
+    max-width: var(--page-max);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 40px;
+    align-items: center;
+}
+
+/* ---------- left ---------- */
+.ct-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: var(--fs-small);
+    font-weight: 500;
+    color: var(--text-strong);
+    background: var(--chip-bg);
+    border: 1px solid var(--border);
+}
+
+.ct-status i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--mint);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--mint) 60%, transparent);
+    animation: ctPulse 2s ease-out infinite;
+}
+
+@keyframes ctPulse {
+    to { box-shadow: 0 0 0 10px color-mix(in srgb, var(--mint) 0%, transparent); }
+}
+
+.ct-title {
+    font-size: var(--fs-title);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: var(--text-strong);
+}
+
+.ct-grad {
+    background: var(--name-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.ct-intro {
+    max-width: 46ch;
+    margin: 20px 0 28px;
+    font-size: var(--fs-lead);
+    line-height: 1.7;
+    color: var(--text-body);
+}
+
+.ct-channels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    list-style: none;
+}
+
+.ct-channels li {
+    position: relative;
+}
+
+.ct-channel {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 16px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: var(--text-strong);
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ct-channel:hover {
+    transform: translateY(-4px);
+    border-color: var(--c);
+    box-shadow: 0 16px 36px color-mix(in srgb, var(--c) 26%, transparent), var(--shadow);
+}
+
+.ct-channel:focus-visible,
+.ct-btn:focus-visible,
+.ct-copy:focus-visible,
+.ct-starter:focus-visible,
+.ct-field input:focus-visible,
+.ct-field textarea:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.ct-channel-icon {
+    width: 46px;
+    height: 46px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 60%, #fff));
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--c) 36%, transparent);
+}
+
+.ct-channel-text {
+    min-width: 0;
+    flex: 1;
+}
+
+.ct-channel-text strong {
+    display: block;
+    font-size: var(--fs-body);
+}
+
+.ct-channel-text small {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: var(--fs-small);
+    color: var(--text-muted);
+}
+
+.ct-channel-go {
+    flex: none;
+    color: var(--text-muted);
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.ct-channel:hover .ct-channel-go {
+    transform: translate(2px, -2px);
+    color: var(--c);
+}
+
+/* the email tile swaps its arrow for a Copy button */
+.ct-channels li:has(.ct-copy) .ct-channel-go {
+    display: none;
+}
+
+.ct-channels li:has(.ct-copy) .ct-channel {
+    padding-right: 84px;
+}
+
+.ct-copy {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: var(--fs-label);
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-body);
+    background: var(--chip-bg);
+    border: 1px solid var(--border);
+}
+
+.ct-copy:hover {
+    color: var(--text-strong);
+    border-color: var(--c);
+}
+
+/* ---------- right: glass card sitting over the globe ---------- */
+.ct-right {
+    min-height: 560px;
+    display: grid;
+    place-items: center;
+}
+
+.ct-card {
+    width: min(440px, 100%);
+    padding: 28px;
+    border-radius: 26px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(18px) saturate(1.2);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+}
+
+:root:not([data-theme="dark"]) .ct-card {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.ct-card-title {
+    font-size: var(--fs-subtitle);
+    color: var(--text-strong);
+}
+
+.ct-card-sub {
+    margin: 6px 0 16px;
+    font-size: var(--fs-small);
+    color: var(--text-muted);
+}
+
+.ct-starters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.ct-starter {
+    padding: 6px 13px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: var(--fs-small);
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text-strong);
+    background: var(--nav-active-bg);
+    border: 1px solid var(--border);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.ct-starter:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+}
+
+.ct-field {
+    display: block;
+    margin-bottom: 14px;
+}
+
+.ct-field span {
+    display: block;
+    margin-bottom: 6px;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--text-body);
+}
+
+.ct-field em {
+    font-style: normal;
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+.ct-field input,
+.ct-field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 14px;
+    font: inherit;
+    font-size: var(--fs-body);
+    resize: vertical;
+    color: var(--text-strong);
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+    transition: border-color 0.2s ease;
+}
+
+.ct-field input:hover,
+.ct-field textarea:hover {
+    border-color: var(--primary);
+}
+
+.ct-field input::placeholder,
+.ct-field textarea::placeholder {
+    color: var(--text-muted);
+    opacity: 0.8;
+}
+
+.ct-error {
+    margin: -4px 0 12px;
+    font-size: var(--fs-small);
+    color: var(--coral);
+}
+
+.ct-actions {
+    display: grid;
+    gap: 10px;
+}
+
+/* look comes from the shared button rule (About.css); the actions grid just stacks them */
+
+/* WhatsApp button: same green as the WhatsApp icon tile (var(--mint)) */
+.ct-btn--wa,
+.ct-btn--wa:hover {
+    color: var(--tag-ink);
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--mint) 38%, transparent);
+}
+
+.ct-btn--wa {
+    background: linear-gradient(135deg, var(--mint), color-mix(in srgb, var(--mint) 70%, var(--cream)));
+}
+
+.ct-btn--wa:hover {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--mint) 70%, var(--cream)), var(--mint));
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--mint) 48%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ct-status i { animation: none; }
+}
+
+/* ---------- tablet / phone ---------- */
+@media (max-width: 900px) {
+    .contact {
+        padding: 96px 16px 64px;
+    }
+
+    .ct-inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+
+    .ct-left,
+    .ct-right {
+        min-width: 0;
+    }
+
+    .ct-right {
+        min-height: 520px;
+    }
+}
+
+@media (max-width: 560px) {
+    .ct-channels {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ct-card {
+        padding: 20px;
+    }
+}
